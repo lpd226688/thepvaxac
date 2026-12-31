@@ -1,0 +1,20 @@
+name: APK
+on:
+  workflow_dispatch:
+  push:
+    paths: ['apk.sh', '.github/workflows/apk.yml']
+permissions:
+  contents: write
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: bash apk.sh
+        env:
+          KEY: ${{ secrets.KEY }}
+      - run: |
+          gh release create apk --title "Thép và Xác" --notes "Tải ThepVaXac.apk để cài" --target "$GITHUB_SHA" || true
+          gh release upload apk ThepVaXac.apk --clobber
+        env:
+          GH_TOKEN: ${{ github.token }}
